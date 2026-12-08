@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K.A.I Jarvis - Luxurious</title>
+<link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#d4af37">
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a0800;color:#f5d67a;font-family:Georgia,Arial,sans-serif}
+.card{background:linear-gradient(180deg,#1a1405,#0d0b03);border:1px solid #d4af37;border-radius:18px;padding:16px;margin:12px}
+.goldbtn{background:linear-gradient(180deg,#ffeaa0,#d4af37,#8a6d00);color:#000;border:2px solid #fff2a8;padding:13px 16px;border-radius:14px;font-weight:900;cursor:pointer;margin:5px 0;width:100%}
+.goldbtn.outline{background:#000;color:#f5d67a;border:1px solid #d4af37}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #d4af37;background:#111;color:#fff;margin:6px 0}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:2px solid #d4af37;background:#000;position:sticky;top:0;z-index:5}
+.logo{width:62px;height:62px;border:2px solid #d4af37;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:900;box-shadow:0 0 25px #d4af37}
+#intro{position:fixed;inset:0;background:#000;display:grid;place-items:center;z-index:99;text-align:center}
+#wave{display:none;height:42px;align-items:end;gap:4px;justify-content:center;margin:10px}
+#wave span{width:6px;background:#d4af37;animation:w .6s infinite alternate;border-radius:4px}
+@keyframes w{from{height:8px}to{height:38px}}
+#scan{position:fixed;inset:0;background:#000;display:none;z-index:98;text-align:center;padding-top:40px}
+.scanline{height:3px;background:#d4af37;box-shadow:0 0 20px #d4af37;animation:scan 1.8s infinite}
+@keyframes scan{0%{margin-top:0}100%{margin-top:260px}}
+.hidden{display:none}.row{display:flex;gap:8px}.small{font-size:13px;opacity:.9}
+.mic{width:110px;height:110px;border-radius:50%;font-size:28px;box-shadow:0 0 35px #d4af37;margin:12px auto;display:block;background:linear-gradient(180deg,#ffeaa0,#d4af37);color:#000;border:0;font-weight:900}
+.chip{display:inline-block;border:1px solid #d4af37;padding:6px 10px;border-radius:20px;margin:3px;font-size:13px}
+.xpbar{height:18px;background:#222;border:1px solid #d4af37;border-radius:20px;overflow:hidden}
+.xpfill{height:100%;background:linear-gradient(90deg,#d4af37,#fff2a8);width:0%;transition:width .5s}
+.prosBox{background:#111;border:1px solid #d4af37;border-radius:12px;padding:10px;margin:8px 0}
+.throne{background:linear-gradient(180deg,#2a2100,#0a0800);border:2px solid #d4af37;border-radius:16px;padding:14px;text-align:center}
+.char{display:inline-block;background:#000;border:1px solid #d4af37;border-radius:12px;padding:8px;margin:4px;min-width:110px}
+.toneBtn{background:#1a1405;color:#f5d67a;border:1px solid #d4af37;padding:10px;border-radius:10px;flex:1;cursor:pointer;font-weight:700}
+.toneBtn.active{background:#d4af37;color:#000}
+.switch{width:58px;height:30px;background:#333;border-radius:20px;position:relative;display:inline-block}
+.switch.on{background:#d4af37}
+.switch:after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;background:#fff;border-radius:50%}
+.switch.on:after{left:31px}
+</style>
+</head>
+<body>
+<div id="intro"><div><div class="logo" style="width:130px;height:130px;font-size:80px;margin:auto">K</div><h1 style="font-size:52px;letter-spacing:8px">K.A.I</h1><p>Kingsley Artificial Intelligence</p><p class="small">Creator: Kingsley and Isaac Ukaegbu</p></div></div>
+<div id="scan"><h2>FACE SCAN</h2><video id="cam" autoplay playsinline style="width:260px;border:2px solid #d4af37;border-radius:16px"></video><div class="scanline"></div><p>Scanning...</p><button class="goldbtn" onclick="closeScan()">Continue</button></div>
+<div class="top"><div style="display:flex;gap:10px;align-items:center"><div class="logo">K</div><div><b>K A I Jarvis</b><div class="small">Luxurious Mode • Secure • v1.4.2</div></div></div><button class="goldbtn" style="width:auto" onclick="show('settings')">⚙️ Settings</button></div>
+<div id="home">
+<div class="card" style="text-align:center"><h2 id="greet">K.A.I</h2><p id="datetime"></p><p id="seasonLine"></p><div id="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><div id="output" style="background:#111;padding:14px;border-radius:12px;min-height:70px;text-align:left">K.A.I</div><button class="mic" onclick="listen()">🎤</button><p class="small">Tap mic and talk only with voice.</p><div class="row"><button class="goldbtn" onclick="dailyBriefing()">🌅 Daily Briefing</button><button class="goldbtn outline" onclick="faceScan()">👁️ Face Scan</button></div></div>
+<div class="card"><h3>🎵 Music + Bluetooth</h3><audio id="player" controls style="width:100%"></audio><div class="row"><button class="goldbtn" onclick="playMusic(0)">▶️ Relaxing</button><button class="goldbtn" onclick="playMusic(1)">⚡ Energetic</button><button class="goldbtn" onclick="nextMusic()">⏭️ Next</button></div><button class="goldbtn outline" onclick="connectBluetooth()">📶 Connect Bluetooth</button><p id="btStatus" class="small">Bluetooth: Not connected</p></div>
+<div class="card"><h3>✅ Tasks</h3><input id="taskInput" placeholder="Remind me..."><button class="goldbtn" onclick="addTask()">Add Task</button><div id="taskList"></div><button class="goldbtn outline" onclick="planEvent()">🎉 Plan Event</button></div>
+<div class="card"><h3>🎮 Keep Me Busy</h3><div class="row"><button class="goldbtn" onclick="tellJoke()">😂 Joke</button><button class="goldbtn" onclick="tellRiddle()">🧩 Riddle</button><button class="goldbtn" onclick="quiz()">❓ Quiz</button></div><div class="row"><button class="goldbtn" onclick="gameTip()">🎮 Game Tips</button><button class="goldbtn outline" onclick="show('settings')">⚙️ Open Settings - Play Chronicles</button></div></div>
+<div class="card"><h3>🔒 Secret Boss Mode</h3><input id="bossCode" placeholder="Try: KINGSLEY 123"><button class="goldbtn" onclick="unlockBoss()">Unlock Boss Mode</button><div id="bossArea" class="hidden"><textarea id="privateNote" placeholder="Private note..."></textarea><button class="goldbtn" onclick="savePrivate()">Save Private Note</button></div></div>
+<div class="card"><h3>🖼️ Pic Recognize</h3><input type="file" accept="image/*" onchange="describePic(event)"><p id="picDesc" class="small">Upload a picture</p></div>
+</div>
+<div id="settings" class="hidden">
+<div class="card"><h2 style="text-align:center">K A I Jarvis<br><span style="font-size:14px">S E T T I N G S</span></h2><p class="small">ACCOUNT & DATA</p><div class="row"><span>🗑️ Clear</span><button class="goldbtn outline" style="width:100px" onclick="clearChats()">Clear</button></div><p class="small">CONNECTIONS</p><div class="row"><span>👥 Activate Connect Two User</span><div class="switch on" onclick="activateConnect()"></div></div><p id="connectCode" class="small"></p><p class="small">APPEARANCE</p><div class="row"><span>✨ Luxurious Mode</span><div class="switch on"></div></div><p class="small">PROFILE</p><label>Gender selection</label><select id="userGender"><option value="male">Male - Call me Boss</option><option value="female">Female - Call me Ma</option><option value="nonbinary">Non-binary</option></select><label>Your Name</label><input id="userName" placeholder="Commander Aurelius"><label>Voice Speed</label><select id="voiceSpeed"><option value="0.9">Slow</option><option value="1" selected>Normal</option><option value="1.3">Fast</option></select><label>Voice Type</label><select id="voiceType"><option value="0">Voice 1</option><option value="1">Voice 2</option></select><button class="goldbtn" onclick="saveSettings()">Save Settings</button></div>
+<div class="card" style="text-align:center"><h2>👑 CHRONICLES</h2><p>The Game • Version 1.4.2</p><p><b>King Charles Richard II</b> • Kafylon • Capital Veynhold • Age 28</p><p><b>Your XP:</b> <span id="xpPreview">0 XP • Level 1</span></p><button class="goldbtn" onclick="enterChronicles()">▶️ ENTER CHRONICLES</button></div>
+<div class="card"><h3>Connect Second User</h3><input placeholder="Enter name... e.g. 【entity-Jordan Lee¦canonical_name=Jordan Lee】"><button class="goldbtn" onclick="activateConnect()">Activate Connect Two User</button><p>Connected: 【entity-Jordan Lee¦canonical_name=Jordan Lee】 ✅</p></div>
+<button class="goldbtn outline" onclick="show('home')">⬅ Back to K.A.I</button>
+</div>
+<div id="chroniclesMenu" class="hidden"><div class="card" style="text-align:center"><p class="small">K A I Jarvis • ONLINE • SECURE</p><h1>C H R O N I C L E S</h1><div style="border:1px solid #d4af37;border-radius:14px;padding:12px"><h2>KINGDOM OF KAFYLON</h2><p>RULER: KING CHARLES RICHARD II</p></div><button class="goldbtn" onclick="enterChronicles()">👑 Continue Kingdom</button><button class="goldbtn" onclick="newStory()">🪶 Start New Story</button><button class="goldbtn" onclick="showMap()">🧭 View Map</button><p class="small">Version 1.2.0 • Autosave • 3,120 Gold • 7 Days Into Reign</p><button class="goldbtn outline" onclick="show('settings')">⬅ Back To Settings</button></div></div>
+<div id="chronicles" class="hidden"><div class="card" style="padding:0;overflow:hidden"><div style="padding:12px;border-bottom:2px solid #d4af37"><b style="font-size:22px">👑 CHRONICLES: KAFYLON</b><div class="small">Day 17 • Veynhold • Throne Room • Map | Character | Inventory | Menu</div></div><div class="throne"><p>🏰 VEYNHOLD THRONE ROOM</p><div><div class="char">👑<br><b>KING CHARLES</b></div><div class="char">🧔<br><b>DUKE FREDERICK</b></div><div class="char">👸<br><b>LADY ELEANOR</b></div><div class="char">⚔️<br><b>SIR MARROW</b></div></div></div><div style="padding:14px"><p>💰 <b id="moneyText">832000</b> WC • 🏛️ <b id="stabText">57</b>/100 • ⚔️ <b id="armyText">Medium</b> • 💍 <b id="queenText">None</b> • ⭐ <b id="levelText">Level 1</b> • <b id="xpText">0 XP</b></p><div class="xpbar"><div id="xpFill" class="xpfill"></div></div><button class="goldbtn outline" onclick="showStats()">📊 My Stats</button><div id="statsBox" class="prosBox hidden"></div><h3>KINGDOM DASHBOARD - VEYNHOLD</h3><div style="background:#0a2a1a;border:1px solid #d4af37;border-radius:14px;padding:12px;text-align:center">🗺️ KARSTFELD North<br>🏰 KAFYLON • VEYNHOLD ⭐<br>VALCAIR East • EDRIN SEA South</div><div style="border:2px solid #ff4444;border-radius:12px;padding:10px"><h3>🗡️ THE SHADOW HAND</h3><p class="small">Secret Assassin Group. No record. No impeachment if succeed. If caught, Stability -15.</p><p>Status: <b id="shadowText">Not Yet Formed</b></p><button class="goldbtn" onclick="formShadow()">Form Shadow Hand (-20,000 WC)</button><div class="row"><button class="goldbtn" onclick="assassinateGame('Marwick')">Assassinate Marwick</button><button class="goldbtn" onclick="assassinateGame('Henry')">Assassinate Henry</button></div></div><h3>CHAPTER 2 ACTIONS</h3><div class="row"><button class="goldbtn" onclick="doChapter2('judiciary')">Fix Judiciary</button><button class="goldbtn" onclick="doChapter2('census')">Census - Raise Taxes</button></div><div class="row"><button class="goldbtn" onclick="doChapter2('eleanor')">Propose To Eleanor</button><button class="goldbtn" onclick="doChapter2('army')">Expand Army</button></div><div class="row"><button class="goldbtn" onclick="doChapter2('magic')">Search Magic</button><button class="goldbtn" onclick="doChapter2('valcair')">Invade Valcair</button></div><div class="row"><button class="goldbtn outline" onclick="doChapter2('investigate')">🔍 Investigate Embezzlement</button><button class="goldbtn outline" onclick="doChapter2('envoy')">🕊️ Send Envoy</button></div><h3>DIALOGUE INPUT — SAY AS KING CHARLES</h3><div id="gameOutput" style="background:#111;padding:12px;border-radius:10px;min-height:90px">Duke Frederick has arrived. What will you say?</div><input id="kingInput" placeholder="Enter what King Charles will say..."><div class="row"><button class="toneBtn active" id="toneRegal" onclick="setTone('Regal')">👑 Regal</button><button class="toneBtn" id="toneDiplomatic" onclick="setTone('Diplomatic')">🌿 Diplomatic</button><button class="toneBtn" id="toneThreatening" onclick="setTone('Threatening')">⚔️ Threatening</button><button class="toneBtn" id="toneMerciful" onclick="setTone('Merciful')">🕊️ Merciful</button></div><p id="toneShow">Tone: Regal</p><div id="prosBox" class="prosBox">Pros Check - Regal: + Respect, + Authority</div><div class="row"><button class="goldbtn" onclick="sendKing()">SEND ▶</button><button class="goldbtn" onclick="speakKing()">🔊 Speak</button><button class="goldbtn outline" onclick="whisperKing()">🤫 Whisper</button><button class="goldbtn outline" onclick="decreeKing()">📜 Decree</button></div><button class="goldbtn outline" onclick="exitChronicles()">⬅ EXIT CHRONICLES</button></div></div></div>
+<div style="text-align:center;padding:12px" class="small">Creator: Kingsley and Isaac Ukaegbu • K.A.I Jarvis v1.4.2</div>
+<script>
+let store={}; try{store=JSON.parse(localStorage.getItem('kai_store')||'{"tasks":[],"name":"Commander Aurelius","gender":"male"}')}catch(e){store={tasks:[],name:"Commander Aurelius",gender:"male"}}
+let game={}; try{game=JSON.parse(localStorage.getItem('kai_game')||'{"xp":0,"level":1,"speeches":0,"diplomacy":0,"exposed":0,"money":832000,"stability":57,"army":"Medium","queen":"None","shadow":false}')}catch(e){game={xp:0,level:1,speeches:0,diplomacy:0,exposed:0,money:832000,stability:57,army:"Medium",queen:"None",shadow:false}}
+let tone='Regal'; let musicList=["https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3","https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"]; let musicIdx=0; let synth=window.speechSynthesis;
+function title(){return store.gender==='female'?'Ma':'Boss';}
+function speak(t){let o=document.getElementById('output'); if(o) o.innerText=t; let w=document.getElementById('wave'); if(w) w.style.display='flex'; try{let u=new SpeechSynthesisUtterance(t); u.rate=parseFloat(document.getElementById('voiceSpeed').value||1); let vs=synth.getVoices(); if(vs.length) u.voice=vs[parseInt(document.getElementById('voiceType').value||0)%vs.length]; u.onend=function(){if(w)w.style.display='none'}; synth.cancel(); synth.speak(u);}catch(e){} setTimeout(function(){if(w)w.style.display='none'},4000);}
+function updateTime(){let d=new Date(); let dt=document.getElementById('datetime'); if(dt) dt.innerText=d.toLocaleString(); let sl=document.getElementById('seasonLine'); if(sl) sl.innerText='President of Nigeria: Bola Tinubu'; let g=document.getElementById('greet'); if(g) g.innerText='Good day, '+title()+' - K.A.I';}
+setInterval(updateTime,1000); updateTime();
+window.onload=function(){setTimeout(function(){document.getElementById('intro').style.display='none'; speak('K.A.I. Welcome back, '+title()+'.');},2200); renderTasks(); updateXPUI(); updateKingdomUI();};
+function show(id){['home','settings','chronicles','chroniclesMenu'].forEach(function(x){document.getElementById(x).classList.add('hidden')}); document.getElementById(id).classList.remove('hidden');}
+function showMap(){alert('Map: Karsfeld North, Valcair East, Kafylon Center - Veynhold, Edrin Sea South');}
+function newStory(){game={xp:0,level:1,speeches:0,diplomacy:0,exposed:0,money:832000,stability:57,army:'Medium',queen:'None',shadow:false}; localStorage.setItem('kai_game',JSON.stringify(game)); updateXPUI(); updateKingdomUI(); enterChronicles();}
+function faceScan(){document.getElementById('scan').style.display='block'; if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){navigator.mediaDevices.getUserMedia({video:true}).then(function(s){document.getElementById('cam').srcObject=s}).catch(function(){})} setTimeout(function(){speak('K.A.I. Welcome back, '+title())},1500);}
+function closeScan(){document.getElementById('scan').style.display='none';}
+async function askBrain(q){ try{ let r=await fetch("/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q})}); let d=await r.json(); return d.answer; } catch(e){ return "Working on it, Boss."; } }
+function listen(){let Rec=window.SpeechRecognition||window.webkitSpeechRecognition; if(!Rec){speak('Voice not supported.');return;} let r=new Rec(); r.lang='en-US'; r.start(); r.onresult=function(e){handleCommand(e.results[0][0].transcript)};}
+async function handleCommand(t){ let low=t.toLowerCase(); if(low.includes('who created')) return speak('I was created by Ukaegbu Kingsley'); if(low.includes('president')) return speak('President of Nigeria is Bola Tinubu.'); if(low.includes('chronicles')||low.includes('king')){show('settings'); return speak('Chronicles is in Settings.');} let ans=await askBrain(t); speak(ans); }
+function addTask(){let v=document.getElementById('taskInput').value; if(!v)return; store.tasks.push(v); localStorage.setItem('kai_store',JSON.stringify(store)); renderTasks(); speak('Saved, '+title()); document.getElementById('taskInput').value='';}
+function renderTasks(){let el=document.getElementById('taskList'); if(!el)return; el.innerHTML=store.tasks.map(function(t,i){return '<div class="chip">'+t+' <span onclick="delTask('+i+')">❌</span></div>'}).join('')||'No tasks yet';}
+function delTask(i){store.tasks.splice(i,1); localStorage.setItem('kai_store',JSON.stringify(store)); renderTasks();}
+function planEvent(){speak('For birthday, do small lunch first, then surprise in evening.');}
+function dailyBriefing(){speak('Good morning, '+title()+'. Tasks: '+(store.tasks.join(', ')||'No tasks yet'));}
+function playMusic(i){musicIdx=i; let p=document.getElementById('player'); p.src=musicList[musicIdx]; p.play(); speak('Playing music');}
+function nextMusic(){playMusic((musicIdx+1)%musicList.length);}
+async function connectBluetooth(){try{if(!navigator.bluetooth) throw new Error('no'); let d=await navigator.bluetooth.requestDevice({acceptAllDevices:true}); document.getElementById('btStatus').innerText='Connected to '+d.name;}catch(e){document.getElementById('btStatus').innerText='Playing on device speaker';}}
+function tellJoke(){speak('Why did the king go to school? To learn how to rule.');}
+function tellRiddle(){speak('I speak without a mouth. What am I? An echo.');}
+function quiz(){speak('Quiz: Capital of Kafylon? Answer: Veynhold.');}
+function gameTip(){speak('【entity-Roblox¦canonical_name=Roblox】 Brookhaven, 【entity-Fortnite¦canonical_name=Fortnite】 build high, 【entity-Free Fire¦canonical_name=Free Fire】 MP40 close range.');}
+function unlockBoss(){let c=document.getElementById('bossCode').value; if(c.toLowerCase().includes('kingsley')){document.getElementById('bossArea').classList.remove('hidden'); speak('Boss Mode unlocked');} else speak('Wrong code');}
+function savePrivate(){speak('Private note saved');}
+function describePic(e){let f=e.target.files[0]; if(!f)return; document.getElementById('picDesc').innerText='K.A.I sees: '+f.name;}
+function activateConnect(){let code='KAI-'+Math.floor(1000+Math.random()*9000); document.getElementById('connectCode').innerText='Code: '+code+' • Jordan Lee ✅'; speak('Connect activated. Code '+code);}
+function clearChats(){store.tasks=[]; localStorage.setItem('kai_store',JSON.stringify(store)); renderTasks(); document.getElementById('output').innerText='K.A.I';}
+function saveSettings(){store.name=document.getElementById('userName').value||store.name; store.gender=document.getElementById('userGender').value; localStorage.setItem('kai_store',JSON.stringify(store)); speak('Saved, '+title()); show('home');}
+function enterChronicles(){show('chronicles'); updateXPUI(); updateKingdomUI();}
+function exitChronicles(){localStorage.setItem('kai_game',JSON.stringify(game)); show('home');}
+function setTone(t){tone=t; document.getElementById('toneShow').innerText='Tone: '+tone; ['Regal','Diplomatic','Threatening','Merciful'].forEach(function(x){documen
