@@ -12,4 +12,4 @@ app.post('/ask', async (req, res) => {
     res.json({answer: data.candidates[0].content.parts[0].text});
   } catch(e){ res.json({answer:"Working on it, Boss."}); }
 });
-app.listen(3000, () => console.log("K.A.I running"));
+app.listen(process.env.PORT || 3000, () => console.log("K.A.I running"))
